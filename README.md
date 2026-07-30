@@ -1,17 +1,33 @@
-# Project Title
-Project 2: Synchronization
+# CPU Scheduling Simulator
 
-## Authors
-Jenna Itani 
+A Java command-line simulator that models how an operating system schedules
+processes on a CPU under three classic scheduling algorithms. Given a workload
+of tasks, it runs the chosen algorithm and reports the execution order and
+per-process timing.
 
-## Table of Contents
-RR.java
-FCFS.java
-Priority.java
-CPU.java
-Algorithm.java
-Task.java
-Driver.java
+## Algorithms
 
-### Executing the program
- To execute the program, navigate to the directory/folder where the files are located, and first compile the program. You can do this by using the 'javac' command with the names of the three files after the command. Then, to run the program, you can type 'java Driver.java <algorithm file (Priority, FCFS, or RR)> schedule.txt'. After you press enter, you should get an output of messages that document the process executions and scheduling. 
+- **FCFS** — First-Come, First-Served (`FCFS.java`)
+- **Priority** — priority-based scheduling (`Priority.java`)
+- **RR** — Round Robin with time-quantum preemption (`RR.java`)
+
+## Design
+
+- `Task.java` — a process/task and its attributes (arrival, burst, priority)
+- `CPU.java` — the CPU model that executes tasks
+- `Algorithm.java` — the common scheduling interface each algorithm implements
+- `Driver.java` — parses the workload file and drives the simulation
+
+## Build & run
+
+```bash
+javac *.java
+java Driver <FCFS|Priority|RR> schedule.txt
+```
+
+`schedule.txt` lists the tasks to schedule; the program prints each dispatch and
+completion as the simulation runs.
+
+## Topics
+
+Operating systems, CPU scheduling, process management, Java.
